@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine? 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------------- RESET ---------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    overflow: hidden; /* No scrolling on Page 1 */
+    font-family: "Poppins", Arial, sans-serif;
+    /* Soft Gradient Background */
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    height: 100vh;
+    width: 100vw;
+}
+
+@keyframes gradientMove {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ---------------- PAGE 1: THE QUESTION ---------------- */
+#page1 {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50; 
+}
+
+/* The White Card */
+.container {
+    text-align: center;
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    border: 3px solid rgba(255,255,255,0.8);
+    z-index: 100; 
+    position: relative;
+    transition: opacity 0.5s ease;
+}
+
+h1 {
+    color: #e91e63;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    line-height: 1.3;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Button Area */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    height: 60px; 
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+#yesBtn {
+    background: #ff4081;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+    z-index: 101;
+}
+
+#yesBtn:hover { transform: scale(1.05); }
+
+#noBtn {
+    background: white;
+    color: #d32f2f;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 101;
+    position: relative; 
+}
+
+/* ---------------- PAGE 2: THE LETTER ---------------- */
+#page2 {
+    position: fixed; 
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: none; 
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    
+    /* Rustic Background */
+    background-color: #fffdf5; 
+    background-image: radial-gradient(#d7ccc8 1px, transparent 1px);
+    background-size: 30px 30px;
+    
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 200; 
+    overflow-y: auto; 
+    overflow-x: hidden; 
+}
+
+.paper {
+    background: #fff;
+    padding: 50px;
+    max-width: 700px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #f0e6d2;
+    margin: 100px auto; 
+    position: relative; 
+}
+
+.calligraphy {
+    font-family: 'Dancing Script', cursive;
+    color: #5d4037;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.title-text {
+    font-size: 3rem;
+    color: #8d6e63;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* ---------------- PINNED PHOTOS ---------------- */
+.pinned-photo {
+    position: absolute; 
+    background: white;
+    padding: 10px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+    width: 200px;
+    z-index: 210; 
+    transition: all 0.3s ease;
+}
+
+.pinned-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+}
+
+.pinned-photo::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff5252, #d50000);
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    z-index: 220;
+}
+
+/* Desktop Photo Positioning */
+#p1 { top: 180px; left: -230px; transform: rotate(-5deg); }
+#p1::after { right: 10px; }
+
+#p2 { top: 500px; right: -230px; transform: rotate(3deg); }
+#p2::after { left: 10px; }
+
+#p3 { top: 850px; left: -230px; transform: rotate(-3deg); }
+#p3::after { right: 10px; }
+
+#p4 { top: 1200px; right: -230px; transform: rotate(5deg); }
+#p4::after { left: 10px; }
+
+.pinned-photo:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 230;
+}
+
+/* ---------------- MOBILE RESPONSIVE ---------------- */
+@media(max-width: 1200px) {
+    .paper {
+        width: 90%;
+        max-width: 600px;
+        padding: 30px;
+        margin: 50px auto;
+    }
+    
+    .pinned-photo {
+        position: relative; 
+        left: auto !important; right: auto !important; top: auto !important;
+        margin: 30px auto; 
+        width: 80%; 
+        max-width: 300px;
+        transform: rotate(0deg) !important; 
+    }
+    
+    .pinned-photo::after { left: 50%; transform: translateX(-50%); right: auto; }
+}
+
+/* ---------------- TRANSITION HEART ---------------- */
+.growing-heart {
+    position: fixed; top: 50%; left: 50%; width: 20px; height: 20px; 
+    background-color: #e91e63; transform: translate(-50%, -50%) rotate(45deg) scale(0);
+    transform-origin: center; z-index: 150; pointer-events: none; transition: transform 1.2s ease-in-out;
+}
+.growing-heart::before, .growing-heart::after {
+    content: ""; position: absolute; width: 20px; height: 20px; background-color: #e91e63; border-radius: 50%;
+}
+.growing-heart::before { top: -10px; left: 0; } .growing-heart::after { left: -10px; top: 0; }
+.growing-heart.active { transform: translate(-50%, -50%) rotate(45deg) scale(400); }
+
+/* ---------------- FLOATING HEARTS BG ---------------- */
+.bg-heart {
+    position: absolute; bottom: -20px; width: 20px; height: 20px;
+    transform: rotate(45deg); animation: floatUp linear infinite; z-index: 1; opacity: 0.8; 
+}
+.bg-heart::before, .bg-heart::after {
+    content: ""; position: absolute; width: 20px; height: 20px; background: inherit; border-radius: 50%;
+}
+.bg-heart::before { top: -10px; left: 0; } .bg-heart::after { left: -10px; top: 0; }
+@keyframes floatUp { to { transform: translateY(-120vh) rotate(45deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+    <div class="growing-heart" id="bigHeart"></div>
+    <div id="hearts-container"></div>
+
+    <div id="page1">
+        <div class="container">
+            <h1>Will you be my Valentine? 💖</h1>
+            <div class="btn-group">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page2">
+        <div class="paper">
+            <h2 class="calligraphy title-text">Dear Ruchi...</h2>
+            
+            <div id="p1" class="pinned-photo">
+                <img src="us1.JPG" alt="Memory 1">
+            </div>
+
+            <p class="calligraphy">
+                Looking back, October 2nd, 2025, it was an ordinary day. I woke up early, it was Dussehra, watching the rain fall, not knowing that destiny was waiting for me. I didn't know it then, but that rainy day would become my favorite memory, simply because it was the day our paths finally crossed. Do you remember when they left us alone to talk in that restaurant? I tried to focus, but I honestly couldn't take my eyes off you. You were so bubbly and cheerful, so incredibly talkative. And then I saw it—that smile. In that heartbeat, a single thought crossed my mind: Damn, I could spend the rest of my life just watching her smile.
+            </p>
+            
+            <div id="p2" class="pinned-photo">
+                 <img src="us2.JPG" alt="Memory 2">
+            </div>
+
+            <p class="calligraphy">
+                Then came the phone phase. I know our communication wasn't perfect back then—and let’s be honest, I know I’m still not quite up to your standards yet! But as they say, <i>(karya pragati par hai)</I>  and I'm trying. Through all the calls and texts, I was just so incredibly curious about you. And I have a confession: I spent hours stalking your Instagram. I know, I know, it sounds a little creepy, but I just couldn't help myself. I couldn't get enough of you.
+            </p>
+
+            <div id="p3" class="pinned-photo">
+                 <img src="us3.JPG" alt="Memory 3">
+            </div>
+
+            <p class="calligraphy">
+                Then came the D day of 2025—December 1st. When I saw you walk in wearing that gorgeous lehenga, my heart stopped. You looked absolutely breathtaking. That was the moment reality hit me; I wasn't dreaming anymore. Doing the puja with you felt like a blessing from above. Leading you to the stage was my promise to be your strength, it was my silent vow to always be your support system, to hold you up when you need it most. When we exchanged rings, it felt like an oath—a promise to be yours completely. Standing there between our friends and families, I saw us standing as one solid unit against the world. I am endlessly grateful to you for making that day a reality.
+            </p>
+
+            <div id="p4" class="pinned-photo">
+                <img src="us4.JPG" alt="Memory 4">
+           </div>
+
+            <p class="calligraphy">
+                And then came Bangalore—the chapter where we truly got to know each other I still smile thinking about those hugs on the <i>suni, sunsaan sadak</i> of Kapoor Chaat Bhandar, sneaking away just to be together. From rushing to AECS every day to see you, to our shopping sprees and movie dates, every moment is still fresh in my mind. And those late-night talks... even the ones where you fell asleep mid-sentence! I know there were times I made you cry, and it breaks my heart. Please believe me, it was never intentional. I am still learning, but I promise to be better for you every single day.
+            </p>
+            
+            <p class="calligraphy" style="text-align: center; margin-top: 40px;">
+                Thank you for the roses, and for leaving your scent with me—it’s still fresh in my mind and keeps me going. Thank you for being my Valentine. See you soon.
+                <br><br>
+                Love always,<br>
+                Ankit Shawarma
+            </p>
+
+        </div>
+    </div>
+
+<script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const bigHeart = document.getElementById('bigHeart');
+
+    function moveNoButton() {
+        const padding = 50;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const rect = noBtn.getBoundingClientRect();
+        const maxX = viewportWidth - rect.width - padding;
+        const maxY = viewportHeight - rect.height - padding;
+        const randomX = Math.random() * Math.max(0, maxX);
+        const randomY = Math.random() * Math.max(0, maxY);
+        noBtn.style.position = "fixed"; noBtn.style.zIndex = "1000"; noBtn.style.left = "0"; noBtn.style.top = "0";
+        noBtn.style.transition = "transform 0.4s ease"; noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); });
+
+    yesBtn.addEventListener('click', () => {
+        bigHeart.classList.add('active');
+        document.querySelector('.container').style.opacity = '0';
+        noBtn.style.display = 'none';
+        setTimeout(() => {
+            page1.style.display = 'none'; page2.style.display = 'flex'; document.body.style.overflow = 'auto'; 
+            setTimeout(() => { page2.style.opacity = '1'; }, 50);
+        }, 500); 
+    });
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('bg-heart');
+        const colors = ['#ff5252', '#ff4081', '#e040fb', '#7c4dff', '#ffca28', '#ff6e40', '#ffffff', '#f8bbd0'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.background = randomColor;
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+        document.getElementById('hearts-container').appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+    setInterval(createHeart, 250); 
+</script>
+
+</body>
+</html>
